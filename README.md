@@ -34,6 +34,8 @@ npm run preview
 
 The [export script](scripts/generate-cv-pdfs.mjs) starts its own local server. Review both pages of each PDF in `output/pdf/` and commit the matching files in [public/cv](public/cv/) with the content change.
 
+CI uses an [independent PDF reader](scripts/check-cv-pdfs.py) to check page count, A4 dimensions, selectable contact text, the language of the education section and clickable profile links. To repeat the checks locally after building, install `pypdf==6.21.4` in a Python environment and run `python scripts/check-cv-pdfs.py`.
+
 ## Publishing
 
 [![Publish CV](https://github.com/brtechscloud/cv/actions/workflows/publish.yml/badge.svg?branch=main)](https://github.com/brtechscloud/cv/actions/workflows/publish.yml)
@@ -41,3 +43,5 @@ The [export script](scripts/generate-cv-pdfs.mjs) starts its own local server. R
 [GitHub Actions](.github/workflows/publish.yml) checks and builds pull requests. On `main`, a separate job publishes the built `dist/` directory to Cloudflare Pages and verifies both language routes and the downloaded PDFs.
 
 The `production` environment accepts deployments from `main` only. Its `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` secrets are available only to the upload step. Set the repository variable `PAGES_PUBLISH_ENABLED` to `true` to enable publishing, or `false` to pause releases while keeping builds active.
+
+To check the live site after a manual deployment, run the workflow on `main` with `verify_only` enabled. This checks both published pages and compares each PDF byte for byte with the build artifact.
