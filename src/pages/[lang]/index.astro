@@ -1,0 +1,12 @@
+---
+import Resume from '@/components/Resume.astro';
+import type { Locale } from '@/data/cv';
+
+export function getStaticPaths() {
+  return ['en', 'ro'].map(lang => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+---
+
+<Resume locale={locale} />

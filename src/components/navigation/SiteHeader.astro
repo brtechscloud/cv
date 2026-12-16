@@ -1,0 +1,49 @@
+---
+import { ui } from '@/data/ui';
+import type { Locale } from '@/data/cv';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale];
+---
+
+<a class="skip-link" href="#main">
+  {t.skip}
+</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="wordmark" href="#top">
+      C. Bratianu<span aria-hidden="true">.</span>
+    </a>
+    <nav class="site-nav" aria-label={t.navigation}>
+      {t.nav.map(item => (
+        <a href={item.href}>{item.label}</a>
+      ))}
+    </nav>
+    <nav class="language-nav" aria-label={t.language}>
+      <a
+        href="/en/"
+        data-language="en"
+        lang="en"
+        hreflang="en"
+        aria-label="English"
+        aria-current={locale === 'en' ? 'page' : undefined}
+      >
+        EN
+      </a>
+      <a
+        href="/ro/"
+        data-language="ro"
+        lang="ro"
+        hreflang="ro"
+        aria-label="Română"
+        aria-current={locale === 'ro' ? 'page' : undefined}
+      >
+        RO
+      </a>
+    </nav>
+  </div>
+</header>

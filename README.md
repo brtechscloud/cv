@@ -1,0 +1,41 @@
+# Cosmin-Mihai Bratianu · Software engineering CV
+
+[**English**](https://cv.brtechs.ro/en/) · [**Română**](https://cv.brtechs.ro/ro/)　 /　 [PDF in English](https://cv.brtechs.ro/cv/cosmin-mihai-bratianu-cv-en.pdf) · [PDF în română](https://cv.brtechs.ro/cv/cosmin-mihai-bratianu-cv-ro.pdf)
+
+[![Preview of Cosmin-Mihai Bratianu’s CV, with links to both languages and PDF downloads](docs/preview.png)](https://cv.brtechs.ro/)
+
+## One CV, two formats
+
+Astro renders the English and Romanian pages as static HTML. The [résumé component](src/components/Resume.astro) also supplies the print layout, so a change to an experience entry reaches both the website and the next PDF export.
+
+- **Web** — The layout adapts to narrow screens. Readers can switch languages, navigate sections and download the CV with JavaScript disabled.
+- **PDF** — Playwright waits for the portrait and local fonts, then prints each language as a tagged A4 document. Contact details remain selectable and links stay clickable.
+
+## Local development
+
+Use Node.js 24 and npm.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open [localhost:4321/en/](http://localhost:4321/en/) or [localhost:4321/ro/](http://localhost:4321/ro/). Edit [professional experience and skills](src/data/cv.ts), [contact details](src/data/profile.json) or [interface labels](src/data/ui.ts).
+
+### Update the downloads
+
+```sh
+npx playwright install chromium
+npm run cv:pdf
+npm run check
+npm run build
+npm run preview
+```
+
+The [export script](scripts/generate-cv-pdfs.mjs) starts its own local server. Review both pages of each PDF in `output/pdf/` and commit the matching files in [public/cv](public/cv/) with the content change.
+
+## Publishing
+
+[![Publish CV](https://github.com/brtechscloud/cv/actions/workflows/publish.yml/badge.svg?branch=main)](https://github.com/brtechscloud/cv/actions/workflows/publish.yml)
+
+[GitHub Actions](.github/workflows/publish.yml) checks and builds pull requests. On `main`, a separate job publishes the built `dist/` directory to Cloudflare Pages and verifies both language routes and the downloaded PDFs. Only the deployment step receives Cloudflare credentials from the `production` environment.

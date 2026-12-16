@@ -1,0 +1,26 @@
+---
+import { profile, type Locale } from '@/data/cv';
+import { ui } from '@/data/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale];
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>
+      {profile.name} <span class="footer-date">{t.updated}</span>
+    </p>
+    <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+      {t.source}
+    </a>
+    <button class="print-button footer-print" type="button" data-print data-enhanced hidden>
+      {t.print}
+    </button>
+    <a href="#top">{t.back}</a>
+  </div>
+</footer>

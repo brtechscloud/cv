@@ -1,0 +1,19 @@
+---
+interface Props {
+  text: string;
+  highlights?: string[];
+}
+
+const { text, highlights = [] } = Astro.props;
+const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const phrases = [...new Set(highlights.filter(Boolean))].sort((a, b) => b.length - a.length);
+const matcher = phrases.length ? new RegExp(`(${phrases.map(escapeRegExp).join('|')})`, 'giu') : null;
+const parts = matcher
+  ? text.split(matcher).map(value => ({
+      value,
+      emphasized: phrases.some(phrase => phrase.toLowerCase() === value.toLowerCase()),
+    }))
+  : [{ value: text, emphasized: false }];
+---
+
+{parts.map(part => (part.emphasized ? <strong>{part.value}</strong> : part.value))}

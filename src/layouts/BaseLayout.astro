@@ -1,0 +1,51 @@
+---
+import { cv, profile, type Locale } from '@/data/cv';
+import '@/styles/global.css';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const title = `${profile.name} | ${cv[locale].intro.title}`;
+const description = cv[locale].intro.summary;
+const base = Astro.site ?? new URL('https://cv.brtechs.ro');
+const canonical = new URL(`/${locale}/`, base).toString();
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: cv[locale].intro.title,
+  url: canonical,
+  sameAs: [profile.linkedin, profile.github],
+  telephone: profile.phone,
+  knowsAbout: ['.NET', 'C#', 'Angular', 'Azure', 'Microservices', 'CI/CD'],
+};
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f6f2e9" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={new URL('/en/', base)} />
+    <link rel="alternate" hreflang="ro" href={new URL('/ro/', base)} />
+    <link rel="alternate" hreflang="x-default" href={new URL('/en/', base)} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={locale === 'ro' ? 'ro_RO' : 'en_GB'} />
+    <meta property="og:image" content={new URL('/social-preview.svg', base)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
