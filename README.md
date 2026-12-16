@@ -38,4 +38,6 @@ The [export script](scripts/generate-cv-pdfs.mjs) starts its own local server. R
 
 [![Publish CV](https://github.com/brtechscloud/cv/actions/workflows/publish.yml/badge.svg?branch=main)](https://github.com/brtechscloud/cv/actions/workflows/publish.yml)
 
-[GitHub Actions](.github/workflows/publish.yml) checks and builds pull requests. On `main`, a separate job publishes the built `dist/` directory to Cloudflare Pages and verifies both language routes and the downloaded PDFs. Only the deployment step receives Cloudflare credentials from the `production` environment.
+[GitHub Actions](.github/workflows/publish.yml) checks and builds pull requests. On `main`, a separate job publishes the built `dist/` directory to Cloudflare Pages and verifies both language routes and the downloaded PDFs.
+
+The `production` environment accepts deployments from `main` only. Its `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` secrets are available only to the upload step. Set the repository variable `PAGES_PUBLISH_ENABLED` to `true` to enable publishing, or `false` to pause releases while keeping builds active.
