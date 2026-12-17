@@ -45,3 +45,7 @@ CI uses an [independent PDF reader](scripts/check-cv-pdfs.py) to check page coun
 The `production` environment accepts deployments from `main` only. Its `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` secrets are available only to the upload step. Set the repository variable `PAGES_PUBLISH_ENABLED` to `true` to enable publishing, or `false` to pause releases while keeping builds active.
 
 To check the live site after a manual deployment, run the workflow on `main` with `verify_only` enabled. This checks both published pages and compares each PDF byte for byte with the build artifact.
+
+## Credits
+
+The [LinkedIn](https://fontawesome.com/icons/linkedin?f=brands) and [GitHub](https://fontawesome.com/icons/github?f=brands) icons come from Font Awesome Free by Fonticons, Inc. under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

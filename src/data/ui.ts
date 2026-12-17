@@ -26,7 +26,6 @@ export const ui = {
     emailLabel: 'Email',
     phone: 'Phone',
     back: 'Back to top',
-    source: 'Connect on LinkedIn',
     updated: 'CV · December 2026',
   },
   ro: {
@@ -54,7 +53,6 @@ export const ui = {
     emailLabel: 'Email',
     phone: 'Telefon',
     back: 'Înapoi sus',
-    source: 'Profil LinkedIn',
     updated: 'CV · Decembrie 2026',
   },
 } satisfies Record<Locale, object>;

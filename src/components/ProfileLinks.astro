@@ -1,0 +1,30 @@
+---
+import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons';
+import { profile } from '@/data/cv';
+
+interface Props {
+  showUrls?: boolean;
+}
+
+const { showUrls = false } = Astro.props;
+const networks = [
+  { name: 'LinkedIn', href: profile.linkedin, icon: faLinkedin },
+  { name: 'GitHub', href: profile.github, icon: faGithub },
+];
+---
+
+<div class="profile-links">
+  {networks.map(({ name, href, icon }) => {
+    const [width, height, , , path] = icon.icon;
+    return (
+      <a class={`network-${icon.iconName}`} href={href} target="_blank" rel="noopener noreferrer">
+        <svg viewBox={`0 0 ${width} ${height}`} fill="currentColor" aria-hidden="true">
+          <path d={Array.isArray(path) ? path.join(' ') : path} />
+        </svg>
+        <span>
+          <strong>{name}</strong>{showUrls && `: ${href.replace(/^https:\/\/(www\.)?/, '')}`}
+        </span>
+      </a>
+    );
+  })}
+</div>
