@@ -9,6 +9,10 @@ interface Props {
 
 const { locale } = Astro.props;
 const ro = locale === 'ro';
+const title = ro ? 'Dezvoltare software asistată de AI' : 'AI-Assisted Software Engineering';
+const description = ro
+  ? 'Experiență practică extinsă cu Codex, Claude și GitHub Copilot, inclusiv orchestrarea agenților AI, dezvoltare în paralel, gestionarea contextului și testare automată. Responsabil pentru deciziile arhitecturale, calitatea codului și validarea modificărilor generate de AI.'
+  : 'Extensive hands-on experience with Codex, Claude and GitHub Copilot, including multi-agent orchestration, parallel development, context management and automated testing. Responsible for architectural decisions, code quality and validation of AI-generated changes.';
 const language = ro ? 'ro-RO' : 'en-GB';
 const date = new Intl.DateTimeFormat(language, {
   dateStyle: 'medium',
@@ -22,9 +26,10 @@ const count = new Intl.NumberFormat(ro ? 'ro-RO' : 'en-US', {
 
 <section class="cv-section codex-activity" id="codex" aria-labelledby="codex-title">
   <div class="section-heading">
-    <h2 id="codex-title">{ro ? 'Activitate Codex' : 'Codex activity'}</h2>
+    <h2 id="codex-title">{title}</h2>
     <p>{ro ? 'Verificat' : 'Checked'} · {date}</p>
   </div>
+  <p class="engineering-summary">{description}</p>
   <div class="codex-stats">
     <div>
       <p class="token-total">≈ {count.format(totalTokens)}</p>
@@ -46,3 +51,17 @@ const count = new Intl.NumberFormat(ro ? 'ro-RO' : 'en-US', {
     </ul>
   </div>
 </section>
+
+<style>
+  .engineering-summary {
+    max-width: 90ch;
+    margin-bottom: 24px;
+    text-wrap: pretty;
+  }
+  @media print {
+    .engineering-summary {
+      max-width: none;
+      margin-bottom: 7pt;
+    }
+  }
+</style>
