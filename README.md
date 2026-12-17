@@ -40,11 +40,13 @@ CI uses an [independent PDF reader](scripts/check-cv-pdfs.py) to check page coun
 
 [![Publish CV](https://github.com/brtechscloud/cv/actions/workflows/publish.yml/badge.svg?branch=main)](https://github.com/brtechscloud/cv/actions/workflows/publish.yml)
 
-[GitHub Actions](.github/workflows/publish.yml) checks and builds pull requests. On `main`, a separate job publishes the built `dist/` directory to Cloudflare Pages and verifies both language routes and the downloaded PDFs.
+[GitHub Actions](.github/workflows/publish.yml) checks and builds pull requests. **Every push to `main` publishes automatically** once the build and PDF checks pass. The publish job uploads only `dist/` to the `brtechs-cv` Cloudflare Pages project. A separate job checks both live language routes and compares the downloaded PDFs byte for byte with the build artifact.
 
-The `production` environment accepts deployments from `main` only. Its `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` secrets are available only to the upload step. Set the repository variable `PAGES_PUBLISH_ENABLED` to `true` to enable publishing, or `false` to pause releases while keeping builds active.
+The `production` environment accepts deployments from `main` only. Its `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` secrets are available only to the upload step.
 
-To check the live site after a manual deployment, run the workflow on `main` with `verify_only` enabled. This checks both published pages and compares each PDF byte for byte with the build artifact.
+- **Verify** the current release without deploying by [running the workflow](https://github.com/brtechscloud/cv/actions/workflows/publish.yml) on `main` with `verify_only` enabled.
+- **Pause** deployments by setting the repository variable `PAGES_PUBLISH_ENABLED` to `false`. Builds continue. Set it back to `true` to resume on the next push.
+- **Roll back** by reverting the change on `main`. The same checks and deployment steps run for the revert.
 
 ## Credits
 
