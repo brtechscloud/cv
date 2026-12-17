@@ -39,7 +39,9 @@ CI uses an [independent PDF reader](scripts/check-cv-pdfs.py) to check page coun
 
 ### Codex activity
 
-The [profile snapshot](src/data/codex.json) contains the public handles, displayed lifetime token counts and verification date. Both the website and the PDFs calculate the total from the same data. The result is approximate because the profiles display rounded counts. Each handle is counted once.
+The [profile snapshot](src/data/codex.json) lists approved handles and their verified lifetime token counts. The website and PDFs calculate the same approximate total from rounded values. Handles without a reading stay hidden. [ChatGPT requires sign-in](https://help.openai.com/en/articles/20001539-shareable-profiles-in-chatgpt) to view profile activity.
+
+The [importer](scripts/sync-codex.mjs) checks the public BRTECHS Crawler feed during CI. It accepts newer checks for approved handles and rejects duplicates or decreasing counts. If the feed is unavailable, the build uses the committed snapshot. Run `npm run codex:sync` to import available updates locally, review the data file and commit it to refresh the fallback. No ChatGPT credentials are used by the build.
 
 ## Publishing
 

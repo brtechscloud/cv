@@ -1,8 +1,9 @@
 {
-  "asOf": "2026-12-17",
+  "handles": ["brtechsro", "brtechsro1", "brtechsro2", "brtechsro3", "brtechsro4", "bratianucosmin"],
   "profiles": [
-    { "handle": "brtechsro", "lifetime": "65.5B" },
-    { "handle": "brtechsro2", "lifetime": "19B" },
-    { "handle": "bratianucosmin", "lifetime": "8.8B" }
+    { "handle": "brtechsro", "lifetimeTokens": "65.5B", "checkedAt": "2026-12-17" },
+    { "handle": "brtechsro1", "lifetimeTokens": "20.5B", "checkedAt": "2026-12-17" },
+    { "handle": "brtechsro2", "lifetimeTokens": "19B", "checkedAt": "2026-12-17" },
+    { "handle": "bratianucosmin", "lifetimeTokens": "8.8B", "checkedAt": "2026-12-17" }
   ]
 }

@@ -1,6 +1,6 @@
 ---
 import Icon from '@/components/primitives/Icon.astro';
-import { asOf, profiles, totalTokens } from '@/data/codex';
+import { firstCheck, lastCheck, profiles, totalTokens } from '@/data/codex';
 import type { Locale } from '@/data/cv';
 
 interface Props {
@@ -10,11 +10,11 @@ interface Props {
 const { locale } = Astro.props;
 const ro = locale === 'ro';
 const language = ro ? 'ro-RO' : 'en-GB';
-const date = new Date(asOf).toLocaleDateString(language, {
+const date = new Intl.DateTimeFormat(language, {
   dateStyle: 'medium',
   timeZone: 'UTC',
-});
-const count = new Intl.NumberFormat(language, {
+}).formatRange(new Date(firstCheck), new Date(lastCheck));
+const count = new Intl.NumberFormat(ro ? 'ro-RO' : 'en-US', {
   notation: 'compact',
   maximumFractionDigits: 1,
 });
@@ -23,7 +23,7 @@ const count = new Intl.NumberFormat(language, {
 <section class="cv-section codex-activity" id="codex" aria-labelledby="codex-title">
   <div class="section-heading">
     <h2 id="codex-title">{ro ? 'Activitate Codex' : 'Codex activity'}</h2>
-    <p>{ro ? 'Verificat la' : 'As of'} <time datetime={asOf}>{date}</time></p>
+    <p>{ro ? 'Verificat' : 'Checked'} · {date}</p>
   </div>
   <div class="codex-stats">
     <div>

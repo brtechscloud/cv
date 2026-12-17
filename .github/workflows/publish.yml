@@ -28,6 +28,9 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: node --test scripts/profile-tokens.test.mjs
+      - name: Import available public profile totals
+        run: npm run codex:sync -- --optional
       - run: npm run check
       - name: Install Chromium and print fonts
         run: npx playwright install --with-deps --only-shell chromium

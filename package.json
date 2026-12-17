@@ -13,7 +13,8 @@
     "preview": "astro preview --host",
     "check": "astro check",
     "astro": "astro",
-    "cv:pdf": "node scripts/generate-cv-pdfs.mjs"
+    "cv:pdf": "node scripts/generate-cv-pdfs.mjs",
+    "codex:sync": "node scripts/sync-codex.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.6.0",
