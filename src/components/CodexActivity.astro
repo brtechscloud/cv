@@ -1,0 +1,48 @@
+---
+import Icon from '@/components/primitives/Icon.astro';
+import { asOf, profiles, totalTokens } from '@/data/codex';
+import type { Locale } from '@/data/cv';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ro = locale === 'ro';
+const language = ro ? 'ro-RO' : 'en-GB';
+const date = new Date(asOf).toLocaleDateString(language, {
+  dateStyle: 'medium',
+  timeZone: 'UTC',
+});
+const count = new Intl.NumberFormat(language, {
+  notation: 'compact',
+  maximumFractionDigits: 1,
+});
+---
+
+<section class="cv-section codex-activity" id="codex" aria-labelledby="codex-title">
+  <div class="section-heading">
+    <h2 id="codex-title">{ro ? 'Activitate Codex' : 'Codex activity'}</h2>
+    <p>{ro ? 'Verificat la' : 'As of'} <time datetime={asOf}>{date}</time></p>
+  </div>
+  <div class="codex-stats">
+    <div>
+      <p class="token-total">≈ {count.format(totalTokens)}</p>
+      <p class="token-caption">
+        {ro ? 'Tokenuri cumulate pe profilurile ChatGPT' : 'Lifetime tokens across ChatGPT profiles'}
+      </p>
+    </div>
+    <ul class="codex-profiles">
+      {profiles.map(({ handle, tokens, url }) => (
+        <li>
+          <a href={url} target="_blank" rel="noopener noreferrer">
+            <span class="profile-handle">@{handle}</span>
+            <span class="profile-url">{url.replace('https://', '')}</span>
+            <span class="token-count">{count.format(tokens)}</span>
+            <Icon name="arrowUpRight" class="icon-inline" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

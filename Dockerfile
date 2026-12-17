@@ -1,8 +1,9 @@
-FROM node:22-alpine AS build
+FROM node:24-bookworm AS build
 
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
+RUN npx playwright install --with-deps --only-shell chromium
 COPY . .
 RUN npm run build
 

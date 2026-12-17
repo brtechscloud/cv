@@ -29,7 +29,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
-      - run: npm run build
+      - name: Install Chromium and print fonts
+        run: npx playwright install --with-deps --only-shell chromium
+      - name: Generate the English and Romanian PDFs and build the site
+        run: npm run build
       - name: Check PDF page count, text extraction and profile links
         run: |
           python3 -m venv "$RUNNER_TEMP/pdf"
@@ -86,15 +89,35 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Load PDF checks for independent rebuilds
+        if: inputs.verify_only
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install PDF reader for independent rebuilds
+        if: inputs.verify_only
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pdf"
+          "$RUNNER_TEMP/pdf/bin/pip" install --only-binary=:all: pypdf==6.21.4
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: site
           path: dist
       - name: Verify published pages and PDFs
         shell: bash
+        env:
+          VERIFY_ONLY: ${{ inputs.verify_only }}
         run: |
           set -euo pipefail
           origin=https://cv.brtechs.ro
+          matches_build() {
+            # A fresh Chromium print includes a new creation timestamp.
+            if [[ "$VERIFY_ONLY" == true ]]; then
+              "$RUNNER_TEMP/pdf/bin/python" scripts/check-cv-pdfs.py --compare "$1" published.pdf
+            else
+              cmp -s "$1" published.pdf
+            fi
+          }
           for lang in en ro; do
             pdf="cv/cosmin-mihai-bratianu-cv-$lang.pdf"
             for attempt in {1..12}; do
@@ -102,7 +125,7 @@ jobs:
                  grep -Fq "https://cv.brtechs.ro/$lang/" page.html &&
                  grep -Fq 'https://github.com/brtechscloud' page.html &&
                  curl -fsS --max-time 15 "$origin/$pdf" -o published.pdf &&
-                 cmp -s "dist/$pdf" published.pdf; then
+                 matches_build "dist/$pdf"; then
                 echo "Verified $lang page and PDF"
                 break
               fi

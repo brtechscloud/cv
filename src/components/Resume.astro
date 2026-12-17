@@ -4,6 +4,7 @@ import SiteHeader from '@/components/navigation/SiteHeader.astro';
 import SiteFooter from '@/components/navigation/SiteFooter.astro';
 import Icon from '@/components/primitives/Icon.astro';
 import ProfileLinks from '@/components/ProfileLinks.astro';
+import CodexActivity from '@/components/CodexActivity.astro';
 import EmphasizedText from '@/components/EmphasizedText.astro';
 import { cv, profile, type Locale } from '@/data/cv';
 import { ui } from '@/data/ui';
@@ -184,6 +185,7 @@ const cvFile = `/cv/cosmin-mihai-bratianu-cv-${locale}.pdf`;
         </ul>
       </div>
     </section>
+    <CodexActivity locale={locale} />
   </main>
   <SiteFooter locale={locale} />
 </BaseLayout>

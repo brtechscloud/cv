@@ -1,5 +1,6 @@
 ---
 import { cv, profile, type Locale } from '@/data/cv';
+import { profiles } from '@/data/codex';
 import '@/styles/global.css';
 
 interface Props {
@@ -17,7 +18,7 @@ const personSchema = {
   name: profile.name,
   jobTitle: cv[locale].intro.title,
   url: canonical,
-  sameAs: [profile.linkedin, profile.github],
+  sameAs: [profile.linkedin, profile.github, ...profiles.map(({ url }) => url)],
   telephone: profile.phone,
   knowsAbout: ['.NET', 'C#', 'Angular', 'Azure', 'Microservices', 'CI/CD'],
 };

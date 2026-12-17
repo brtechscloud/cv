@@ -1,5 +1,5 @@
 ---
-import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons';
+import { faGithub, faLinkedin, faOpenai } from '@fortawesome/free-brands-svg-icons';
 import { profile } from '@/data/cv';
 
 interface Props {
@@ -11,13 +11,19 @@ const networks = [
   { name: 'LinkedIn', href: profile.linkedin, icon: faLinkedin },
   { name: 'GitHub', href: profile.github, icon: faGithub },
 ];
+if (!showUrls) networks.push({ name: 'Codex', href: '#codex', icon: faOpenai });
 ---
 
 <div class="profile-links">
   {networks.map(({ name, href, icon }) => {
     const [width, height, , , path] = icon.icon;
     return (
-      <a class={`network-${icon.iconName}`} href={href} target="_blank" rel="noopener noreferrer">
+      <a
+        class={`network-${icon.iconName}`}
+        href={href}
+        target={href.startsWith('#') ? undefined : '_blank'}
+        rel={href.startsWith('#') ? undefined : 'noopener noreferrer'}
+      >
         <svg viewBox={`0 0 ${width} ${height}`} fill="currentColor" aria-hidden="true">
           <path d={Array.isArray(path) ? path.join(' ') : path} />
         </svg>

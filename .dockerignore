@@ -6,3 +6,6 @@
 !src/**
 !public/
 !public/**
+!scripts/
+!scripts/generate-cv-pdfs.mjs
+public/cv/*.pdf
